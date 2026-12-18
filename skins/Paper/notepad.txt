@@ -1,0 +1,10 @@
+[Notepad]
+Name=Paper
+Author=Notepad4Mac
+ArtStrength=65
+MenuBG=#EFE6CF
+MenuFG=#2B2A27
+MenuHover=#DCCFAE
+StatusBG=#EFE6CF
+StatusFG=#4A4638
+Border=#B9A97F

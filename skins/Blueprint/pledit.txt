@@ -1,0 +1,8 @@
+[Text]
+Normal=#FFFFFF
+Current=#9BE7FF
+NormalBG=#0B3D91
+SelectedBG=#1E62C8
+Font=Courier New
+mbBG=#082C6B
+mbFG=#FFFFFF

@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Plugins, skins and README
+        run: scripts/validate.sh
+      - name: Downloads must come from CI, not from pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^downloads/'; then
+            echo "::error::Don't commit downloads/; a workflow builds it after merge."
+            exit 1
+          fi

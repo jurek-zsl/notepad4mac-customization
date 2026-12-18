@@ -1,0 +1,10 @@
+[Notepad]
+Name=Amber
+Author=Notepad4Mac
+ArtStrength=55
+MenuBG=#2A1A00
+MenuFG=#FFC84A
+MenuHover=#4A3000
+StatusBG=#2A1A00
+StatusFG=#FFC84A
+Border=#8A5A10

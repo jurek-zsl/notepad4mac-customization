@@ -1,0 +1,10 @@
+[Notepad]
+Name=Blueprint
+Author=Notepad4Mac
+ArtStrength=55
+MenuBG=#082C6B
+MenuFG=#FFFFFF
+MenuHover=#1553B5
+StatusBG=#082C6B
+StatusFG=#FFFFFF
+Border=#5C97E8

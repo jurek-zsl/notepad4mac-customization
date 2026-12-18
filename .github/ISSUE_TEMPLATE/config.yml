@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug in Notepad4Mac itself
+    url: https://github.com/jurek-zsl/Notepad4Mac/issues
+    about: The app, not a plugin or skin from this repository.
+  - name: Report a vulnerability
+    url: https://github.com/jurek-zsl/notepad4mac-customization/security/advisories/new
+    about: A plugin that does something harmful, or any security problem. Please don't use a public issue.

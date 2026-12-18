@@ -1,0 +1,15 @@
+[Notepad]
+Name=Phosphor
+Author=Notepad4Mac
+ArtStrength=55
+MenuBG=#0B260F
+MenuFG=#7DFF92
+MenuHover=#14441E
+StatusBG=#0B260F
+StatusFG=#7DFF92
+Border=#2E7A3B
+Font=Monaco
+FontSize=11
+EditorFont=Monaco
+EditorFontSize=12
+FontSmooth=off

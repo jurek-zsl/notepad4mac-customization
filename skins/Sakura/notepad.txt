@@ -1,0 +1,10 @@
+[Notepad]
+Name=Sakura
+Author=Notepad4Mac
+ArtStrength=65
+MenuBG=#F8D7E3
+MenuFG=#4A1F3A
+MenuHover=#F0B9CF
+StatusBG=#F8D7E3
+StatusFG=#6B2D52
+Border=#D58AAA

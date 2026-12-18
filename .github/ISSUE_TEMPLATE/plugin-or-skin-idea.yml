@@ -1,0 +1,22 @@
+name: Idea or request
+description: Suggest a plugin or skin, claim one from the ideas list, or ask whether the plugin API can do something.
+labels: [idea]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [Plugin, Skin, "A question about the plugin API"]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do or look like?
+      description: If it is a plugin, say what it would need to read, change or show.
+    validations: {required: true}
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Who builds it?
+      options:
+        - label: I'd like to build this myself

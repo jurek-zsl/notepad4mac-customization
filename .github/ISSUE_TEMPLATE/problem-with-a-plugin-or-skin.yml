@@ -1,0 +1,22 @@
+name: Problem with a plugin or skin
+description: Something here doesn't work, looks wrong, or asks for more than it should.
+labels: [bug]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which plugin or skin, and which version?
+      placeholder: "NoteCode 1.0.0"
+    validations: {required: true}
+  - type: input
+    id: app
+    attributes:
+      label: Notepad4Mac version and macOS version
+      placeholder: "1.3.0 on macOS 15.1"
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: "*Plugins > Show Plugin Log* in the app shows errors from plugins; paste any lines about this plugin."
+    validations: {required: true}

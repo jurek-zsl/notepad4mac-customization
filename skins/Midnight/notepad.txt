@@ -1,0 +1,10 @@
+[Notepad]
+Name=Midnight
+Author=Notepad4Mac
+ArtStrength=55
+MenuBG=#171B38
+MenuFG=#C9D1FF
+MenuHover=#2A3166
+StatusBG=#171B38
+StatusFG=#B4BEF5
+Border=#4A5496
