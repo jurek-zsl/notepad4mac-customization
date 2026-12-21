@@ -139,8 +139,11 @@ def list_items() -> list[dict]:
             "source": f"plugins/{folder}", "download": f"downloads/plugins/{folder}.n4mplugin",
             "asks": asks_for(data), "careful": bool(RISKY & set(data.get("permissions", []))),
         }
-        commands = [clean({"title": c.get("title"), "key": keys.get(c.get("id"))}) for c in adds.get("commands", [])]
-        items.append({**item, **({"commands": commands} if commands else {}), **({"looks": looks} if looks else {})})
+        titles = {c.get("id"): c.get("title") for c in adds.get("commands", [])}
+        menus = {menu: [clean({"title": titles[e["command"]], "key": keys.get(e["command"])})
+                        for e in entries if titles.get(e.get("command"))] for menu, entries in adds.get("menus", {}).items()}
+        extras = {"menus": {m: rows for m, rows in menus.items() if rows}, "chrome": adds.get("chrome"), "looks": looks}
+        items.append({**item, **{k: v for k, v in extras.items() if v}})
     return items
 
 
