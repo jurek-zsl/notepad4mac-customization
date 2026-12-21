@@ -100,8 +100,19 @@ scripts/validate.sh                                # the checks a pull request h
 Pull requests adding a plugin or a skin are welcome. The short version:
 
 1. Fork, then add your folder under `plugins/<name>/` or `skins/<Name>/`.
-2. Run `scripts/validate.sh` and `scripts/update-readme.py`, and add a screenshot to `assets/` if it looks like something.
-3. Open a pull request. CI checks the folder against the app's limits; a maintainer reads the code.
+2. **Update the list:** run `scripts/update-readme.py`. It rewrites [`list.json`](list.json) and the tables above; commit
+   both files. See [`list.json`](#listjson).
+3. Run `scripts/validate.sh`, and add a screenshot to `assets/` if it looks like something.
+4. Open a pull request. CI checks the folder against the app's limits; a maintainer reads the code.
+
+### `list.json`
+
+The hub page on the Notepad4Mac website shows what is in [`list.json`](list.json) and nothing else, so **a plugin, theme
+or skin that is not in `list.json` does not appear there**. It has to be updated in every pull request that adds,
+changes or removes one.
+
+Don't edit it by hand. `scripts/update-readme.py` writes it from your `plugin.json`, or your skin's `notepad.txt` and
+`pledit.txt`, including the colours the hub draws its previews with. `scripts/validate.sh` and CI fail if it is out of date.
 
 The full rules, including what we look for in a plugin's permissions, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 Everything here is MIT licensed, so only submit work you made or have the right to share.
@@ -127,6 +138,7 @@ plugins/    one folder per plugin (the source people read and review)
 skins/      one folder per skin
 downloads/  the packed .n4mplugin and .npsz files, rebuilt by CI; don't edit by hand
 assets/     screenshots used by this README
+list.json   everything above in one small file, read by the website's hub; written by update-readme.py
 scripts/    pack-plugin.sh, pack-skin.sh, validate.sh, build-downloads.sh, update-readme.py
 ```
 
