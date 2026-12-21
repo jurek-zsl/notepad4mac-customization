@@ -21,7 +21,8 @@ the app, and CI tells you if you broke a rule.
    - `apiVersion: 1`
 3. Add `main.js` and anything else it needs (themes, grammars). Start from [`plugins/hello-command`](plugins/hello-command).
 4. Test it for real: `scripts/pack-plugin.sh plugins/<name> --watch`, then tick it in *Plugins > Manage Plugins*.
-5. Run `scripts/validate.sh plugins/<name>`, then `scripts/update-readme.py` to add your row to the list.
+5. Run `scripts/validate.sh plugins/<name>`, then `scripts/update-readme.py` to add your plugin to the README and to
+   `list.json`, which the website's hub page reads. Commit both.
 6. If it has something to look at, add `assets/plugins/<name>.png` (about 900 px wide).
 7. Open the pull request.
 
@@ -50,13 +51,15 @@ A plugin is a program, so a plugin pull request is a code review.
    when you save.
 4. Check that text stays readable in light and dark system appearance, and in a small window.
 5. Add `assets/skins/<Name>.png` (a screenshot of the window with some text in it, about 900 px wide).
-6. Run `scripts/validate.sh skins/<Name>`, then `scripts/update-readme.py`, and open the pull request.
+6. Run `scripts/validate.sh skins/<Name>`, then `scripts/update-readme.py`. Commit the README and `list.json` it writes
+   (the website's hub page reads `list.json`), and open the pull request.
 
 Skins can't run code, so review is about the artwork and the licence: draw your own pictures.
 
 ## Rules for every pull request
 
-- One plugin or skin per pull request, plus its screenshot and the README rows `scripts/update-readme.py` writes.
+- One plugin or skin per pull request, plus its screenshot and the README rows and `list.json` that
+  `scripts/update-readme.py` writes.
 - **Don't commit `downloads/`.** A workflow builds the `.n4mplugin` and `.npsz` files after your pull request merges.
 - Changing someone else's plugin or skin: tell the author in the pull request (they are named in the file) and keep
   the change small.

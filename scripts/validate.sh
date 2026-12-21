@@ -48,7 +48,7 @@ for dir in "${targets[@]}"; do
   esac
 done
 
-echo "readme"
+echo "readme and list"
 python3 scripts/update-readme.py --check || problems=$((problems + 1))
 
 if [ "$problems" -gt 0 ]; then echo "validate: $problems problem(s)" >&2; exit 1; fi
