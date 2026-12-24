@@ -1,0 +1,1 @@
+{ "language": "ink", "extensions": ["ink"], "rules": [{ "match": "#.*$", "scope": "comment" }] }
