@@ -1,0 +1,100 @@
+{
+  "id": "dev.notepad4mac.emberwick",
+  "name": "Emberwick",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Notepad4Mac",
+  "description": "A storybook adventure played inside the page. The Great Lamp has gone out, and you type or choose what to do next while the pixel art is drawn from coloured characters.",
+  "main": "main.js",
+  "permissions": [
+    "window"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "emberwick.play",
+        "title": "Play Emberwick"
+      },
+      {
+        "id": "emberwick.type",
+        "title": "Emberwick: Type a Command"
+      },
+      {
+        "id": "emberwick.restart",
+        "title": "Emberwick: Start Again"
+      },
+      {
+        "id": "emberwick.north",
+        "title": "Emberwick: Walk North"
+      },
+      {
+        "id": "emberwick.south",
+        "title": "Emberwick: Walk South"
+      },
+      {
+        "id": "emberwick.east",
+        "title": "Emberwick: Walk East"
+      },
+      {
+        "id": "emberwick.west",
+        "title": "Emberwick: Walk West"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "emberwick.type",
+        "key": "enter",
+        "when": "language == ember && editorFocus"
+      },
+      {
+        "command": "emberwick.north",
+        "key": "up",
+        "when": "language == ember && editorFocus"
+      },
+      {
+        "command": "emberwick.south",
+        "key": "down",
+        "when": "language == ember && editorFocus"
+      },
+      {
+        "command": "emberwick.east",
+        "key": "right",
+        "when": "language == ember && editorFocus"
+      },
+      {
+        "command": "emberwick.west",
+        "key": "left",
+        "when": "language == ember && editorFocus"
+      }
+    ],
+    "menus": {
+      "Plugins": [
+        {
+          "command": "emberwick.play",
+          "separatorBefore": true
+        }
+      ]
+    },
+    "grammars": [
+      {
+        "language": "ember",
+        "extensions": [
+          "ember"
+        ],
+        "file": "grammars/ember.json"
+      }
+    ],
+    "settings": {
+      "size": {
+        "type": "string",
+        "default": "medium",
+        "label": "Picture size: small, medium or large"
+      },
+      "animation": {
+        "type": "boolean",
+        "default": true,
+        "label": "Glittering water and flashes in fights"
+      }
+    }
+  }
+}
