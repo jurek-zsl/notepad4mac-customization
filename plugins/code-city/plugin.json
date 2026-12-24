@@ -1,0 +1,73 @@
+{
+  "id": "dev.notepad4mac.code-city",
+  "name": "Code City",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Notepad4Mac",
+  "description": "Your project as a pixel town at night. Folders are districts, files are buildings, and the lights are on where you worked lately. Click a building to open the file.",
+  "main": "main.js",
+  "permissions": [
+    "window",
+    "files:read"
+  ],
+  "fileScope": "workspace",
+  "contributes": {
+    "commands": [
+      {
+        "id": "codecity.open",
+        "title": "Open Code City"
+      },
+      {
+        "id": "codecity.find",
+        "title": "Show This File in Code City"
+      },
+      {
+        "id": "codecity.enter",
+        "title": "Code City: Open the Chosen Building"
+      },
+      {
+        "id": "codecity.up",
+        "title": "Code City: Go Up a Folder"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codecity.enter",
+        "key": "enter",
+        "when": "language == codecity && editorFocus"
+      },
+      {
+        "command": "codecity.up",
+        "key": "escape",
+        "when": "language == codecity && editorFocus"
+      }
+    ],
+    "menus": {
+      "Plugins": [
+        {
+          "command": "codecity.open",
+          "separatorBefore": true
+        },
+        {
+          "command": "codecity.find"
+        }
+      ]
+    },
+    "grammars": [
+      {
+        "language": "codecity",
+        "extensions": [
+          "codecity"
+        ],
+        "file": "grammars/codecity.json"
+      }
+    ],
+    "settings": {
+      "size": {
+        "type": "string",
+        "default": "small",
+        "label": "Picture size: small, medium or large"
+      }
+    }
+  }
+}
