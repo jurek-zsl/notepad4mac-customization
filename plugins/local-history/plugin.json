@@ -1,0 +1,37 @@
+{
+  "id": "dev.notepad4mac.local-history",
+  "name": "Local History",
+  "version": "1.0.0",
+  "author": "Notepad4Mac",
+  "description": "Keeps a version of a file every time you save it, shows what changed since, and brings back one part or the whole file. The versions stay on this Mac.",
+  "apiVersion": 1,
+  "main": "main.js",
+  "permissions": ["files:read", "files:write"],
+  "contributes": {
+    "commands": [
+      { "id": "history.show", "title": "File History" },
+      { "id": "history.name", "title": "Name This Version…" },
+      { "id": "history.lost", "title": "Find a Deleted File…" },
+      { "id": "history.folder", "title": "Show History Folder" },
+      { "id": "history.clear", "title": "Delete This File's History…" }
+    ],
+    "keybindings": [{ "command": "history.show", "key": "ctrl+cmd+h" }],
+    "menus": {
+      "Plugins": [
+        { "command": "history.show", "separatorBefore": true },
+        { "command": "history.name" },
+        { "command": "history.lost" },
+        { "command": "history.folder" },
+        { "command": "history.clear" }
+      ]
+    },
+    "settings": {
+      "days": { "type": "number", "default": 90, "label": "Days to keep versions (0 keeps them forever)" },
+      "skip": {
+        "type": "string",
+        "default": ".env, .env.*, *.pem, *.key, *.p12, id_rsa, id_ed25519, credentials*",
+        "label": "Files to leave out, separated by commas"
+      }
+    }
+  }
+}
