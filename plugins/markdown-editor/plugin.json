@@ -1,0 +1,58 @@
+{
+  "id": "dev.notepad4mac.markdown-editor",
+  "name": "Markdown Editor",
+  "version": "1.0.0",
+  "author": "Notepad4Mac",
+  "description": "Write Markdown with a preview that looks the way GitHub shows it: editor, split and preview views, a toolbar you can switch off, tables, tasks, alerts, footnotes and formulas.",
+  "apiVersion": 1,
+  "main": "main.js",
+  "permissions": ["window", "ui:html", "files:read"],
+  "contributes": {
+    "commands": [
+      { "id": "markdown.editor", "title": "Markdown: Editor" },
+      { "id": "markdown.split", "title": "Markdown: Split" },
+      { "id": "markdown.preview", "title": "Markdown: Preview" },
+      { "id": "markdown.next", "title": "Markdown: Next View" },
+      { "id": "markdown.toolbar", "title": "Markdown Toolbar" },
+      { "id": "markdown.bold", "title": "Bold" },
+      { "id": "markdown.italic", "title": "Italic" },
+      { "id": "markdown.strike", "title": "Strikethrough" },
+      { "id": "markdown.code", "title": "Code" },
+      { "id": "markdown.link", "title": "Link" },
+      { "id": "markdown.more", "title": "Insert Markdown…" },
+      { "id": "markdown.tidy", "title": "Tidy Table" }
+    ],
+    "keybindings": [
+      { "command": "markdown.next", "key": "shift+cmd+v" },
+      { "command": "markdown.bold", "key": "cmd+b", "when": "editorFocus && language == md" },
+      { "command": "markdown.italic", "key": "cmd+i", "when": "editorFocus && language == md" },
+      { "command": "markdown.code", "key": "cmd+e", "when": "editorFocus && language == md" },
+      { "command": "markdown.link", "key": "cmd+k", "when": "editorFocus && language == md" },
+      { "command": "markdown.strike", "key": "shift+cmd+x", "when": "editorFocus && language == md" },
+      { "command": "markdown.more", "key": "shift+cmd+i", "when": "editorFocus && language == md" }
+    ],
+    "menus": {
+      "Markdown": [
+        { "command": "markdown.editor" },
+        { "command": "markdown.split" },
+        { "command": "markdown.preview" },
+        { "command": "markdown.next" },
+        { "command": "markdown.toolbar", "separatorBefore": true },
+        { "command": "markdown.bold", "separatorBefore": true },
+        { "command": "markdown.italic" },
+        { "command": "markdown.strike" },
+        { "command": "markdown.code" },
+        { "command": "markdown.link" },
+        { "command": "markdown.more" },
+        { "command": "markdown.tidy", "separatorBefore": true }
+      ]
+    },
+    "statusItems": [{ "id": "markdown.view", "align": "right" }],
+    "settings": {
+      "toolbar": { "type": "boolean", "default": true, "label": "Show the toolbar" },
+      "follow": { "type": "boolean", "default": true, "label": "Split view follows the cursor" },
+      "lists": { "type": "boolean", "default": true, "label": "Continue lists when you press Return" },
+      "breaks": { "type": "boolean", "default": false, "label": "Every line break counts, as in GitHub comments" }
+    }
+  }
+}
