@@ -1,0 +1,49 @@
+{
+  "id": "dev.notepad4mac.blackletter",
+  "name": "Blackletter",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Notepad4Mac",
+  "description": "A retro first-person shooter played inside the page. You are locked in a haunted print works and the ink is alive. Every pixel is a coloured character cell, and it needs no permissions.",
+  "main": "main.js",
+  "contributes": {
+    "commands": [
+      { "id": "blackletter.play", "title": "Play Blackletter" },
+      { "id": "blackletter.demo", "title": "Watch Blackletter Play Itself" },
+      { "id": "blackletter.forward", "title": "Blackletter: Walk Forward" },
+      { "id": "blackletter.back", "title": "Blackletter: Walk Back" },
+      { "id": "blackletter.left", "title": "Blackletter: Turn Left" },
+      { "id": "blackletter.right", "title": "Blackletter: Turn Right" },
+      { "id": "blackletter.strafeLeft", "title": "Blackletter: Step Left" },
+      { "id": "blackletter.strafeRight", "title": "Blackletter: Step Right" },
+      { "id": "blackletter.fire", "title": "Blackletter: Fire" },
+      { "id": "blackletter.weapon", "title": "Blackletter: Next Weapon" },
+      { "id": "blackletter.enter", "title": "Blackletter: Start or Continue" },
+      { "id": "blackletter.pause", "title": "Blackletter: Pause" },
+      { "id": "blackletter.map", "title": "Blackletter: Map" }
+    ],
+    "keybindings": [
+      { "command": "blackletter.forward", "key": "up", "when": "language == ink" },
+      { "command": "blackletter.back", "key": "down", "when": "language == ink" },
+      { "command": "blackletter.left", "key": "left", "when": "language == ink" },
+      { "command": "blackletter.right", "key": "right", "when": "language == ink" },
+      { "command": "blackletter.strafeLeft", "key": "shift+left", "when": "language == ink" },
+      { "command": "blackletter.strafeRight", "key": "shift+right", "when": "language == ink" },
+      { "command": "blackletter.fire", "key": "space", "when": "language == ink" },
+      { "command": "blackletter.weapon", "key": "tab", "when": "language == ink" },
+      { "command": "blackletter.enter", "key": "enter", "when": "language == ink" },
+      { "command": "blackletter.pause", "key": "escape", "when": "language == ink" },
+      { "command": "blackletter.map", "key": "ctrl+m", "when": "language == ink" }
+    ],
+    "menus": {
+      "Plugins": [
+        { "command": "blackletter.play", "separatorBefore": true },
+        { "command": "blackletter.demo" }
+      ]
+    },
+    "grammars": [{ "language": "ink", "extensions": ["ink"], "file": "grammars/ink.json" }],
+    "settings": {
+      "difficulty": { "type": "string", "default": "normal", "label": "Difficulty: easy, normal or hard" }
+    }
+  }
+}
