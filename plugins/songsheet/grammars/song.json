@@ -1,1 +1,9 @@
-{"language": "song", "extensions": ["song"], "rules": [{"match": "^\\s*(#|//).*$", "scope": "comment"}, {"match": "^\\s*[A-Za-z ]+:", "scope": "keyword"}]}
+{
+  "language": "song",
+  "extensions": ["song"],
+  "rules": [
+    { "match": "^\\s*(#(?![0-6b])|//).*$", "scope": "comment" },
+    { "match": "\\s//.*$", "scope": "comment" },
+    { "match": "^\\s*[A-Za-z][^:|\\[\\]]*:", "scope": "keyword" }
+  ]
+}
