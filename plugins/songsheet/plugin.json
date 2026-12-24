@@ -1,0 +1,64 @@
+{
+  "id": "dev.notepad4mac.songsheet",
+  "name": "Songsheet",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "Notepad4Mac",
+  "description": "Type music and hear it play. Each line is a sound: drums: kick hat snare hat. Words light up as they play, and what you change joins in at the next bar.",
+  "main": "main.js",
+  "permissions": [
+    "process"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "songsheet.play",
+        "title": "Play or Stop the Song"
+      },
+      {
+        "id": "songsheet.new",
+        "title": "New Song..."
+      },
+      {
+        "id": "songsheet.panel",
+        "title": "Show or Hide Songsheet"
+      },
+      {
+        "id": "songsheet.save",
+        "title": "Save Song as Sound File..."
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "songsheet.play",
+        "key": "cmd+enter"
+      }
+    ],
+    "menus": {
+      "Plugins": [
+        {
+          "command": "songsheet.play",
+          "separatorBefore": true
+        },
+        {
+          "command": "songsheet.new"
+        },
+        {
+          "command": "songsheet.save"
+        },
+        {
+          "command": "songsheet.panel"
+        }
+      ]
+    },
+    "grammars": [
+      {
+        "language": "song",
+        "extensions": [
+          "song"
+        ],
+        "file": "grammars/song.json"
+      }
+    ]
+  }
+}
